@@ -1,0 +1,21 @@
+Part 2 – Research Answers
+1. HTTP State Management and Session Handling
+
+HTTP is a stateless protocol, meaning each request-response cycle is independent and the server does not automatically remember previous interactions. To preserve state across multiple requests—especially for user authentication—web applications use mechanisms such as cookies, sessions, and tokens. 
+
+When a user logs in, the server validates their credentials and creates a session record, typically stored server-side (in a database, cache, or memory store). A unique session ID is generated and sent to the user’s browser as a cookie. On subsequent requests, the browser sends this cookie back to the server, allowing the server to identify the user and retrieve their session data. 
+
+Frameworks like Django manage this process securely using signed cookies and session middleware. Alternatively, token-based authentication can be used, where the client stores a signed token containing user information. This enables scalable authentication without storing session data on the server. These mechanisms ensure continuity, personalization, and secure access control in web applications.
+
+2. Performing Django Database Migrations to MariaDB
+
+To migrate a Django application to a server-based relational database like MariaDB:
+1. Install and configure MariaDB on the server. 
+
+2. The required Python database adapter (such as mysqlclient) must be installed so Django can communicate with MariaDB. 
+
+3. In the Django project’s settings.py file, the DATABASES configuration must be updated to use the MariaDB backend, including the database name, user, password, host, and port. 
+
+4. Once configured, database migrations are performed using Django’s built-in migration system. The command python manage.py makemigrations generates migration files based on model changes, and python manage.py migrate applies these changes to the MariaDB database, creating the necessary tables and relationships. 
+
+If migrating from SQLite to MariaDB, existing data may need to be exported and re-imported. Proper user permissions must also be configured within MariaDB to allow secure database access. Django’s migration framework ensures schema consistency and version control, making it reliable for deploying applications to production environments.
